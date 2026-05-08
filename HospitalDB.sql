@@ -336,6 +336,49 @@ BEGIN
     VALUES (@Cost, @Tax, @Status, @PaymentMethod, @AppID);
 END;
 GO
+-- Procedure to get all medications
+CREATE PROCEDURE GetAllMedications
+AS
+BEGIN
+    SELECT Code, Med_Name, Price, Form, Expiry_Date, Company_Name, Country 
+    FROM Medication;
+END;
+GO
+
+-- Procedure to insert medication 
+CREATE PROCEDURE InsertMedication
+    @Code         NVARCHAR(20),
+    @MedName      NVARCHAR(100),
+    @Price        DECIMAL(10,2),
+    @Form         NVARCHAR(50),
+    @ExpiryDate   DATE,
+    @CompanyName  NVARCHAR(100),
+    @Country      NVARCHAR(50)
+AS
+BEGIN
+    INSERT INTO Medication (Code, Med_Name, Price, Form, Expiry_Date, Company_Name, Country)
+    VALUES (@Code, @MedName, @Price, @Form, @ExpiryDate, @CompanyName, @Country);
+END;
+GO
+
+CREATE PROCEDURE DeleteMedication
+    @Code NVARCHAR(20)
+AS
+BEGIN
+    
+    DELETE FROM Medication 
+    WHERE Code = @Code;
+END;
+GO
+-- Procedure to get all medications
+CREATE PROCEDURE GetAllMedications
+AS
+BEGIN
+    SELECT Code, Med_Name, Price, Form, Expiry_Date, Company_Name, Country 
+    FROM Medication;
+END;
+GO
+
 
 -- Update bill status
 CREATE PROCEDURE UpdateBillStatus
